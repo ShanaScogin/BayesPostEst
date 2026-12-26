@@ -1,3 +1,10 @@
+# BayesPostEst 0.4.2
+
+* Updated the `mcmcRocPrc()` print tests to allow for small numeric differences 
+between JAGS versions for compatibility with JAGS 5 (#95, thanks to @martynplummer).
+This previous version had fallen off CRAN due to these issues; however, nothing
+substantial was at issue or has been changed.
+
 # BayesPostEst 0.4.1
 
 * Updated the Stan test model to the `array[N]` syntax required by Stan >= 2.33.
