@@ -1,24 +1,21 @@
-## Submission
+## Resubmission
 
-This is a patch release (0.4.1) that fixes the problems shown on the
-BayesPostEst CRAN check results page:
-
-* ERROR (Linux flavors): a Stan model in the test setup used array syntax
-  that was removed in Stan 2.33. It now uses the `array[N]` syntax.
-* ERROR (Windows flavors): the brms model failed to compile during test setup.
-  Tests that fit Stan-based models (rstan, rstanarm, brms) are now skipped on
-  CRAN, which also shortens the test run time.
-* NOTE: "Namespaces in Imports field not imported from: 'HDInterval' 'carData'
-  'rjags'". These have been moved to Suggests.
+BayesPostEst was archived on 2026-12-12 because check issues were not corrected
+in time. This release (0.4.2) fixes the test failures seen with JAGS 5: tests
+that compared exact printed MCMC output now use a numeric tolerance.
 
 ## Test environments
 
-* local macOS (x86_64), R 4.1.0
-* win-builder, R-devel (2026-09-25 r90590 ucrt)
+* local macOS (x86_64), R 4.1.0, JAGS 4.3.0
+* GitHub Actions, Ubuntu, R release, JAGS 5.0.3
+* win-builder, R-devel (2026-12-25 r91158 ucrt)
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes
+0 errors | 0 warnings | 1 note
+
+* New submission; package was archived on CRAN. The flagged words are author
+  names and "postestimation", which are spelled correctly.
 
 ## Reverse dependencies
 
