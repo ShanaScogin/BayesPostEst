@@ -21,9 +21,23 @@ jobs:
       - uses: r-lib/actions/setup-r@v2
 
       # BayesPostEst needs JAGS (a separate program, not an R package) for rjags
+      # Built from source because Ubuntu's own JAGS is still version 4 (Dec 2026).
+      # If rjags asks for a newer JAGS, update the link below. Once Ubuntu has JAGS 5,
+      # this can go back to: sudo apt-get update && sudo apt-get install -y jags
       - name: Install JAGS
-        run: sudo apt-get update && sudo apt-get install -y jags
-
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential gfortran libblas-dev liblapack-dev pkg-config
+          cd "$RUNNER_TEMP"
+          curl -fL -o jags.tar.gz "https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/Source/JAGS-5.0.3.tar.gz/download"
+          mkdir jags
+          tar -xzf jags.tar.gz -C jags --strip-components=1
+          cd jags
+          ./configure --prefix=/usr/local
+          make -j2
+          sudo make install
+          sudo ldconfig
+          pkg-config --modversion jags
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: any::covr, any::xml2
